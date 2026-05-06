@@ -1,0 +1,213 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-rust: var(--rust);
+  --color-blood: var(--blood);
+  --color-gold: var(--gold);
+  --color-paper: var(--paper);
+  --color-coal: var(--coal);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-western: "Rye", "Cinzel", serif;
+  --font-display: "Cinzel", "Georgia", serif;
+  --font-body: "Crimson Text", "Georgia", serif;
+}
+
+:root {
+  --radius: 0.375rem;
+  /* Faroeste palette */
+  --background: oklch(0.16 0.02 40);
+  --foreground: oklch(0.92 0.04 75);
+  --card: oklch(0.21 0.03 40);
+  --card-foreground: oklch(0.92 0.04 75);
+  --popover: oklch(0.18 0.025 40);
+  --popover-foreground: oklch(0.92 0.04 75);
+  --primary: oklch(0.55 0.18 35); /* rust/burnt red */
+  --primary-foreground: oklch(0.96 0.02 80);
+  --secondary: oklch(0.28 0.04 50);
+  --secondary-foreground: oklch(0.92 0.04 75);
+  --muted: oklch(0.24 0.03 45);
+  --muted-foreground: oklch(0.68 0.05 70);
+  --accent: oklch(0.65 0.13 70); /* old gold */
+  --accent-foreground: oklch(0.16 0.02 40);
+  --destructive: oklch(0.45 0.22 25);
+  --destructive-foreground: oklch(0.96 0.02 80);
+  --border: oklch(0.35 0.06 50 / 50%);
+  --input: oklch(0.28 0.04 50);
+  --ring: oklch(0.55 0.18 35);
+
+  --rust: oklch(0.5 0.15 40);
+  --blood: oklch(0.38 0.18 25);
+  --gold: oklch(0.7 0.14 75);
+  --paper: oklch(0.85 0.06 80);
+  --coal: oklch(0.12 0.01 40);
+
+  --sidebar: oklch(0.14 0.02 40);
+  --sidebar-foreground: oklch(0.85 0.04 75);
+  --sidebar-primary: oklch(0.55 0.18 35);
+  --sidebar-primary-foreground: oklch(0.96 0.02 80);
+  --sidebar-accent: oklch(0.22 0.03 45);
+  --sidebar-accent-foreground: oklch(0.92 0.04 75);
+  --sidebar-border: oklch(0.3 0.05 50 / 40%);
+  --sidebar-ring: oklch(0.65 0.13 70);
+
+  /* Textures & gradients */
+  --gradient-sunset: linear-gradient(180deg, oklch(0.18 0.04 30) 0%, oklch(0.25 0.1 30) 50%, oklch(0.4 0.18 35) 100%);
+  --gradient-paper: linear-gradient(135deg, oklch(0.85 0.06 80) 0%, oklch(0.78 0.08 70) 100%);
+  --gradient-rust: linear-gradient(135deg, oklch(0.5 0.15 40), oklch(0.35 0.12 30));
+  --shadow-deep: 0 10px 40px -10px oklch(0 0 0 / 0.7), 0 2px 6px oklch(0 0 0 / 0.5);
+  --shadow-glow: 0 0 30px oklch(0.55 0.18 35 / 0.3);
+  --noise: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.4  0 0 0 0 0.25  0 0 0 0 0.1  0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+
+  html, body { background: var(--color-background); color: var(--color-foreground); }
+  body {
+    font-family: var(--font-body);
+    background-image:
+      radial-gradient(ellipse at top, oklch(0.25 0.08 40 / 0.6), transparent 60%),
+      radial-gradient(ellipse at bottom, oklch(0.18 0.05 30 / 0.8), transparent 70%),
+      var(--noise);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0.02em; }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--coal); }
+  ::-webkit-scrollbar-thumb { background: var(--rust); border-radius: 4px; }
+}
+
+@layer components {
+  .font-western { font-family: var(--font-western); }
+  .font-display { font-family: var(--font-display); }
+
+  .text-shadow-hard { text-shadow: 2px 2px 0 oklch(0 0 0 / 0.8), 0 0 20px oklch(0.55 0.18 35 / 0.5); }
+
+  .paper-card {
+    background: var(--gradient-paper);
+    color: var(--coal);
+    box-shadow: var(--shadow-deep);
+    position: relative;
+  }
+  .paper-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: var(--noise);
+    mix-blend-mode: multiply;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .wood-card {
+    background: linear-gradient(135deg, oklch(0.22 0.04 40), oklch(0.18 0.03 35));
+    border: 1px solid oklch(0.4 0.08 50 / 0.4);
+    box-shadow: inset 0 0 0 1px oklch(0.5 0.12 60 / 0.15), var(--shadow-deep);
+    position: relative;
+    overflow: hidden;
+  }
+  .wood-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: var(--noise);
+    opacity: 0.15;
+    pointer-events: none;
+  }
+
+  .bordered-frame {
+    border: 1px solid oklch(0.5 0.1 50 / 0.5);
+    box-shadow:
+      inset 0 0 0 1px oklch(0.3 0.05 40 / 0.6),
+      inset 0 0 30px oklch(0 0 0 / 0.5),
+      0 4px 20px oklch(0 0 0 / 0.4);
+  }
+
+  .btn-western {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 font-display uppercase tracking-wider text-sm transition-all;
+    background: linear-gradient(180deg, oklch(0.5 0.15 40), oklch(0.35 0.12 30));
+    color: oklch(0.95 0.03 80);
+    border: 1px solid oklch(0.65 0.13 70 / 0.5);
+    box-shadow: 0 2px 0 oklch(0.2 0.05 30), 0 4px 12px oklch(0 0 0 / 0.5), inset 0 1px 0 oklch(0.7 0.1 70 / 0.3);
+    text-shadow: 1px 1px 0 oklch(0 0 0 / 0.6);
+  }
+  .btn-western:hover { transform: translateY(-1px); box-shadow: 0 3px 0 oklch(0.2 0.05 30), 0 6px 20px oklch(0.55 0.18 35 / 0.5), inset 0 1px 0 oklch(0.7 0.1 70 / 0.4); }
+  .btn-western:active { transform: translateY(1px); }
+
+  .btn-ghost-western {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 font-display uppercase tracking-wider text-sm transition-all;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+  }
+  .btn-ghost-western:hover { background: oklch(0.7 0.14 75 / 0.1); box-shadow: 0 0 20px oklch(0.7 0.14 75 / 0.3); }
+
+  .dust-particles {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .dust-particles::before, .dust-particles::after {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, oklch(0.85 0.06 80 / 0.4), transparent),
+      radial-gradient(1px 1px at 60% 70%, oklch(0.85 0.06 80 / 0.3), transparent),
+      radial-gradient(2px 2px at 80% 20%, oklch(0.85 0.06 80 / 0.5), transparent),
+      radial-gradient(1px 1px at 40% 80%, oklch(0.85 0.06 80 / 0.3), transparent),
+      radial-gradient(2px 2px at 90% 60%, oklch(0.85 0.06 80 / 0.4), transparent);
+    background-size: 300px 300px;
+    animation: drift 60s linear infinite;
+  }
+  .dust-particles::after { animation-duration: 90s; animation-direction: reverse; opacity: 0.5; }
+
+  @keyframes drift {
+    from { transform: translate(0,0); }
+    to { transform: translate(-300px, -150px); }
+  }
+
+  .ornament-divider {
+    display: flex; align-items: center; gap: 1rem;
+    color: var(--gold);
+  }
+  .ornament-divider::before, .ornament-divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, oklch(0.65 0.13 70 / 0.6), transparent);
+  }
+
+  .glow-text { text-shadow: 0 0 20px oklch(0.55 0.18 35 / 0.7), 2px 2px 0 oklch(0 0 0 / 0.8); }
+}
